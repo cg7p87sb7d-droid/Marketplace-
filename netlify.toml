@@ -1,0 +1,4 @@
+[build]
+  base = "supabase-web"
+  command = "node scripts/inject-config.js"
+  publish = "."

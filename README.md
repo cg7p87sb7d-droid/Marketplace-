@@ -2,7 +2,37 @@
 
 Plateforme de petites annonces de motos entre particuliers, avec modération des annonces et demande de rendez-vous.
 
-## Développement local
+## Version gratuite Supabase + Netlify
+
+Cette version utilise Supabase pour la base Postgres et l’authentification, et Netlify pour l’hébergement du frontend statique. Elle ne nécessite ni FastAPI ni Postgres local.
+
+1. Créez un projet Supabase gratuit.
+2. Exécutez `supabase/schema.sql` dans l’éditeur SQL de Supabase.
+3. Créez un utilisateur administrateur dans Supabase Auth, puis donnez-lui le rôle `admin` dans `app_metadata` :
+   ```sql
+   update auth.users
+   set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
+   where email = 'votre-email@example.com';
+   ```
+   Remplacez l’e-mail par celui de votre compte administrateur.
+4. Connectez le dépôt GitHub à Netlify. Le fichier `netlify.toml` configure le build du frontend dans `supabase-web`.
+5. Ajoutez dans Netlify les variables d’environnement `SUPABASE_URL` et `SUPABASE_ANON_KEY`. Ce sont les clés publishables Supabase ; n’utilisez jamais la clé `service_role` dans le frontend.
+6. Déployez le site et ouvrez l’URL Netlify. Connectez-vous avec l’e-mail et le mot de passe du compte administrateur.
+
+Pour générer localement `supabase-web/config.js` :
+```bash
+SUPABASE_URL='https://votre-projet.supabase.co' SUPABASE_ANON_KEY='votre-cle-publishable' node supabase-web/scripts/inject-config.js
+```
+
+## Tests de la version gratuite
+
+```bash
+node --test supabase-web/tests/*.test.js
+node --check supabase-web/app.js
+node --check supabase-web/api.js
+```
+
+## Version Studio avec FastAPI et Postgres
 
 1. Installer les dépendances avec `bun run install-all`.
 2. Démarrer Docker pour Postgres local.
@@ -11,7 +41,7 @@ Plateforme de petites annonces de motos entre particuliers, avec modération des
 
 Les routes publiques sont sous `/api/v1/listings` et `/api/v1/appointments`. Les routes d’administration sont sous `/api/v1/admin` et attendent l’en-tête `X-Admin-Key`.
 
-## Vérifications
+## Vérifications de la version Studio
 
 - `bun run check` pour le build et les tests frontend.
 - `TELEMETRY_ENABLED=false bash tools/uv.sh run --all-packages --with pytest --with pytest-asyncio pytest apps/api/tests/test_marketplace.py packages/py/db/tests/test_migration_set.py -q` pour les tests API et de migration.
