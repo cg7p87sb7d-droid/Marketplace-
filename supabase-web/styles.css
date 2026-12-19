@@ -1,0 +1,158 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #172033;
+  background: #f6f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: #172033;
+  color: white;
+}
+
+button.secondary {
+  background: white;
+  color: #172033;
+  border: 1px solid #cbd2e1;
+}
+
+button.danger {
+  background: #b42318;
+}
+
+button.success {
+  background: #067647;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+form {
+  display: grid;
+  gap: 12px;
+}
+
+label {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid #cbd2e1;
+  border-radius: 8px;
+  padding: 10px;
+  background: white;
+}
+
+textarea {
+  min-height: 90px;
+}
+
+.grid {
+  display: grid;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .grid.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid.four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.cards {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.card {
+  background: white;
+  border: 1px solid #e2e7f0;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.card h2,
+.card h3 {
+  margin: 0 0 8px;
+}
+
+.muted {
+  color: #667085;
+  font-size: 14px;
+}
+
+.message {
+  border-radius: 8px;
+  padding: 12px;
+  background: #eef2ff;
+}
+
+.error {
+  background: #fef3f2;
+  color: #b42318;
+}
+
+.success {
+  background: #ecfdf3;
+  color: #067647;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
