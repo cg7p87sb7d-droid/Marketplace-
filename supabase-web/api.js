@@ -96,7 +96,7 @@ export const listAdminListings = async (token) =>
 
 export const listAdminAppointments = async (token) =>
   supabaseRequest(
-    "appointments?select=id,listing_id,buyer_name,buyer_contact,preferred_date,preferred_time,message,status,billing_status,created_at,updated_at&order=created_at.desc",
+    "appointments?select=id,listing_id,buyer_name,buyer_contact,preferred_date,preferred_time,message,status,billing_status,commission_rate,commission_amount,commission_status,created_at,updated_at&order=created_at.desc",
     { token },
   );
 

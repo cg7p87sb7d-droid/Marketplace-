@@ -179,6 +179,19 @@ const renderAdminAppointments = () => `
             <button type="button" data-action="billing-status" data-id="${appointment.id}" data-status="invoiced">Marquer facturé</button>
             <button type="button" data-action="billing-status" data-id="${appointment.id}" data-status="paid">Marquer payé</button>
           </div>
+          <p><strong>Commission :</strong> ${formatPrice(appointment.commission_amount ?? 0)} (${escapeHtml(appointment.commission_rate ?? 0)} %) · ${escapeHtml(appointment.commission_status)}</p>
+          <form data-form="commission">
+            <input type="hidden" name="appointmentId" value="${appointment.id}" />
+            <div class="grid two">
+              <label>Taux (%)<input name="commissionRate" type="number" min="0" max="100" step="0.01" value="${escapeHtml(appointment.commission_rate ?? 0)}" /></label>
+              <label>Montant<input name="commissionAmount" type="number" min="0" step="0.01" value="${escapeHtml(appointment.commission_amount ?? 0)}" /></label>
+            </div>
+            <button type="submit">Enregistrer la commission</button>
+          </form>
+          <div class="actions">
+            <button type="button" data-action="commission-status" data-id="${appointment.id}" data-status="invoiced">Commission facturée</button>
+            <button type="button" data-action="commission-status" data-id="${appointment.id}" data-status="paid">Commission payée</button>
+          </div>
         </article>
       `).join("")}
     </div>
@@ -299,6 +312,15 @@ const onSubmit = async (event) => {
       state.selectedListingId = null;
       render();
     }
+    if (type === "commission") {
+      await updateAppointment(state.adminToken, Number(data.get("appointmentId")), {
+        commission_rate: Number(data.get("commissionRate")),
+        commission_amount: Number(data.get("commissionAmount")),
+      });
+      notify("Commission enregistrée.");
+      await loadAdmin();
+      render();
+    }
     if (type === "admin-login") {
       const token = await signInAdmin(data.get("email"), data.get("password"));
       state.adminToken = token;
@@ -355,6 +377,11 @@ const onClick = async (event) => {
     }
     if (action === "billing-status") {
       await updateAppointment(state.adminToken, id, { billing_status: button.dataset.status });
+      await loadAdmin();
+      render();
+    }
+    if (action === "commission-status") {
+      await updateAppointment(state.adminToken, id, { commission_status: button.dataset.status });
       await loadAdmin();
       render();
     }
