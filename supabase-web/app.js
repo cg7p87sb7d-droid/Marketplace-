@@ -33,6 +33,31 @@ const escapeHtml = (value) =>
 
 const formatPrice = (price) => new Intl.NumberFormat("fr-FR").format(Number(price));
 
+const renderListingImage = (listing) =>
+  listing.image_data
+    ? `<img class="listing-image" src="${escapeHtml(listing.image_data)}" alt="${escapeHtml(listing.brand)} ${escapeHtml(listing.model)}" loading="lazy" />`
+    : "";
+
+const readImageFile = (file) =>
+  new Promise((resolve, reject) => {
+    if (!file || file.size === 0) {
+      resolve(null);
+      return;
+    }
+    if (!file.type.startsWith("image/")) {
+      reject(new Error("Veuillez choisir un fichier image."));
+      return;
+    }
+    if (file.size > 1024 * 1024) {
+      reject(new Error("L’image ne doit pas dépasser 1 Mo."));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => resolve({ data: reader.result, name: file.name });
+    reader.onerror = () => reject(new Error("Impossible de lire l’image."));
+    reader.readAsDataURL(file);
+  });
+
 const notify = (message, isError = false) => {
   const box = document.createElement("div");
   box.className = `message ${isError ? "error" : "success"}`;
@@ -81,6 +106,7 @@ const renderListings = () => {
       <div class="cards">
         ${state.listings.map((listing) => `
           <article class="card">
+            ${renderListingImage(listing)}
             <h2>${escapeHtml(listing.brand)} ${escapeHtml(listing.model)} (${escapeHtml(listing.year)})</h2>
             <p class="muted">${escapeHtml(listing.location)} · Vendeur : ${escapeHtml(listing.seller_name)}</p>
             <p><strong>Prix : ${formatPrice(listing.price)}</strong></p>
@@ -113,6 +139,7 @@ const renderSell = () => `
         <label>Votre nom<input name="sellerName" required /></label>
         <label>Téléphone ou e-mail<input name="sellerContact" required /></label>
       </div>
+      <label>Image (optionnel, max 1 Mo)<input name="image" type="file" accept="image/*" /></label>
       <button type="submit">Envoyer pour modération</button>
     </form>
   </section>
@@ -124,6 +151,7 @@ const renderAdminListings = () => `
     <div class="cards">
       ${state.adminListings.map((listing) => `
         <article class="card">
+          ${renderListingImage(listing)}
           <h3>${escapeHtml(listing.brand)} ${escapeHtml(listing.model)} · ${escapeHtml(listing.status)}</h3>
           <p>${escapeHtml(listing.seller_name)} · ${escapeHtml(listing.seller_contact)} · ${escapeHtml(listing.location)}</p>
           <div class="actions">
@@ -242,6 +270,7 @@ const onSubmit = async (event) => {
       render();
     }
     if (type === "sell") {
+      const image = await readImageFile(data.get("image"));
       await createListing({
         brand: data.get("brand"),
         model: data.get("model"),
@@ -251,6 +280,8 @@ const onSubmit = async (event) => {
         description: data.get("description"),
         seller_name: data.get("sellerName"),
         seller_contact: data.get("sellerContact"),
+        image_data: image?.data ?? null,
+        image_name: image?.name ?? null,
       });
       notify("Annonce envoyée pour modération.");
       form.reset();

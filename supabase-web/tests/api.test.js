@@ -34,6 +34,7 @@ test("listPublishedListings construit les filtres Supabase", async () => {
   assert.equal(url.pathname, "/rest/v1/published_listings");
   assert.equal(url.searchParams.get("brand"), "ilike.*Yamaha*");
   assert.equal(url.searchParams.get("price"), "lte.1000");
+  assert.match(url.searchParams.get("select"), /image_data/u);
   assert.equal(request.options.headers.Authorization, "Bearer anon-key");
 });
 
@@ -45,11 +46,20 @@ test("createListing envoie une annonce pending", async () => {
     return new Response(null, { status: 201 });
   };
 
-  const result = await createListing({ brand: "Yamaha" });
+  const result = await createListing({
+    brand: "Yamaha",
+    image_data: "data:image/png;base64,abc",
+    image_name: "test.png",
+  });
 
   assert.equal(result, undefined);
   assert.equal(new URL(request.url).pathname, "/rest/v1/listings");
-  assert.deepEqual(JSON.parse(request.options.body), { brand: "Yamaha", status: "pending" });
+  assert.deepEqual(JSON.parse(request.options.body), {
+    brand: "Yamaha",
+    image_data: "data:image/png;base64,abc",
+    image_name: "test.png",
+    status: "pending",
+  });
   assert.equal(request.options.headers.Prefer, "return=minimal");
 });
 

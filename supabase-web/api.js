@@ -45,7 +45,7 @@ export const supabaseRequest = async (path, { method = "GET", token, body, prefe
 
 export const listPublishedListings = async (filters = {}) => {
   const params = new URLSearchParams({
-    select: "id,brand,model,year,price,location,description,seller_name,status,created_at",
+    select: "id,brand,model,year,price,location,description,seller_name,status,created_at,image_data,image_name",
     order: "created_at.desc",
   });
   if (filters.brand) params.set("brand", `ilike.*${filters.brand}*`);
@@ -90,7 +90,7 @@ export const signInAdmin = async (email, password) => {
 
 export const listAdminListings = async (token) =>
   supabaseRequest(
-    "listings?select=id,brand,model,year,price,location,description,seller_name,seller_contact,status,created_at,updated_at&order=created_at.desc",
+    "listings?select=id,brand,model,year,price,location,description,seller_name,seller_contact,status,created_at,updated_at,image_data,image_name&order=created_at.desc",
     { token },
   );
 

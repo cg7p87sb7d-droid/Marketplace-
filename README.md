@@ -19,6 +19,15 @@ Cette version utilise Supabase pour la base Postgres et l’authentification, et
 5. Ajoutez dans Netlify les variables d’environnement `SUPABASE_URL` et `SUPABASE_ANON_KEY`. Ce sont les clés publishables Supabase ; n’utilisez jamais la clé `service_role` dans le frontend.
 6. Déployez le site et ouvrez l’URL Netlify. Connectez-vous avec l’e-mail et le mot de passe du compte administrateur.
 
+## Images des annonces
+
+Les images sont stockées en base64 dans Postgres, avec une limite de 1 Mo par image.
+
+- Pour un nouveau projet, `supabase/schema.sql` inclut déjà les colonnes `image_data` et `image_name`.
+- Pour un projet existant, exécutez `supabase/images_migration.sql` dans l’éditeur SQL de Supabase.
+
+Le formulaire **Vendre** permet d’ajouter une image optionnelle. Les photos apparaissent dans **Annonces** après publication et dans l’administration.
+
 Pour générer localement `supabase-web/config.js` :
 ```bash
 SUPABASE_URL='https://votre-projet.supabase.co' SUPABASE_ANON_KEY='votre-cle-publishable' node supabase-web/scripts/inject-config.js
