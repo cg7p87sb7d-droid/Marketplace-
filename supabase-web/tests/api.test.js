@@ -108,3 +108,21 @@ test("les erreurs Supabase sont remontées", async () => {
 
   await assert.rejects(() => listPublishedListings(), /row level security violated/u);
 });
+
+test("mode démo sans configuration Supabase", async () => {
+  const { isSupabaseConfigured } = await import("../api.js");
+  globalThis.SUPABASE_URL = "";
+  globalThis.SUPABASE_ANON_KEY = "";
+  globalThis.fetch = async () => {
+    throw new Error("fetch ne doit pas être appelé en mode démo");
+  };
+
+  assert.equal(isSupabaseConfigured(), false);
+  const all = await listPublishedListings();
+  assert.ok(all.length > 0);
+  const filtered = await listPublishedListings({ brand: "yamaha", maxPrice: "7000" });
+  assert.ok(filtered.every((listing) => listing.brand === "Yamaha"));
+  const listing = await createListing({ brand: "Test" });
+  assert.equal(listing.demo, true);
+  await assert.rejects(signInAdmin("a@b.c", "x"), /Mode démo/u);
+});

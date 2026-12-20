@@ -156,3 +156,9 @@ textarea {
   gap: 8px;
   margin-top: 12px;
 }
+
+.demo {
+  background: #fffaeb;
+  color: #b54708;
+  margin-bottom: 16px;
+}

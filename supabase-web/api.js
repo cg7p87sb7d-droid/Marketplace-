@@ -1,3 +1,14 @@
+import { demoListings } from "./demo-data.js";
+
+const isPlaceholder = (value) => !value || /^__.*__$/u.test(value);
+
+// Vrai quand SUPABASE_URL et SUPABASE_ANON_KEY sont fournis au build.
+// Sinon, l'application fonctionne en mode démo avec des données d'exemple.
+export const isSupabaseConfigured = () =>
+  !isPlaceholder(globalThis.SUPABASE_URL) && !isPlaceholder(globalThis.SUPABASE_ANON_KEY);
+
+const includes = (value, search) => String(value).toLowerCase().includes(String(search).toLowerCase());
+
 const supabaseConfig = () => {
   const url = globalThis.SUPABASE_URL;
   const key = globalThis.SUPABASE_ANON_KEY;
@@ -44,6 +55,15 @@ export const supabaseRequest = async (path, { method = "GET", token, body, prefe
 };
 
 export const listPublishedListings = async (filters = {}) => {
+  if (!isSupabaseConfigured()) {
+    return demoListings.filter(
+      (listing) =>
+        (!filters.brand || includes(listing.brand, filters.brand)) &&
+        (!filters.model || includes(listing.model, filters.model)) &&
+        (!filters.location || includes(listing.location, filters.location)) &&
+        (!filters.maxPrice || listing.price <= Number(filters.maxPrice)),
+    );
+  }
   const params = new URLSearchParams({
     select: "id,brand,model,year,price,location,description,seller_name,status,created_at",
     order: "created_at.desc",
@@ -56,6 +76,9 @@ export const listPublishedListings = async (filters = {}) => {
 };
 
 export const createListing = async (data) => {
+  if (!isSupabaseConfigured()) {
+    return { id: 0, ...data, status: "pending", demo: true };
+  }
   const rows = await supabaseRequest("listings", {
     method: "POST",
     body: { ...data, status: "pending" },
@@ -65,6 +88,9 @@ export const createListing = async (data) => {
 };
 
 export const createAppointment = async (data) => {
+  if (!isSupabaseConfigured()) {
+    return { id: 0, ...data, status: "pending", billing_status: "pending", demo: true };
+  }
   const rows = await supabaseRequest("appointments", {
     method: "POST",
     body: { ...data, status: "pending", billing_status: "pending" },
@@ -74,6 +100,9 @@ export const createAppointment = async (data) => {
 };
 
 export const signInAdmin = async (email, password) => {
+  if (!isSupabaseConfigured()) {
+    throw new Error("Mode démo : l'administration nécessite la configuration de Supabase.");
+  }
   const { url, key } = supabaseConfig();
   const response = await fetch(`${url}/auth/v1/token?grant_type=password`, {
     method: "POST",
