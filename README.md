@@ -28,6 +28,10 @@ Les images sont stockées en base64 dans Postgres, avec une limite de 1 Mo par i
 
 Le formulaire **Vendre** permet d’ajouter une image optionnelle. Les photos apparaissent dans **Annonces** après publication et dans l’administration.
 
+## Pages légales
+
+Les pages `terms.html`, `privacy.html` et `tax.html` sont des modèles à personnaliser et à faire valider au Bénin. Elles sont liées dans le pied de page du site.
+
 Pour générer localement `supabase-web/config.js` :
 ```bash
 SUPABASE_URL='https://votre-projet.supabase.co' SUPABASE_ANON_KEY='votre-cle-publishable' node supabase-web/scripts/inject-config.js
