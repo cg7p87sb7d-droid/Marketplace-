@@ -31,6 +31,9 @@ create table public.appointments (
   message text not null default '',
   status public.appointment_status not null default 'pending',
   billing_status public.billing_status not null default 'pending',
+  commission_rate numeric(5, 2) not null default 0 check (commission_rate between 0 and 100),
+  commission_amount numeric(12, 2) not null default 0 check (commission_amount >= 0),
+  commission_status public.billing_status not null default 'pending',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );

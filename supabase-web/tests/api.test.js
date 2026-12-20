@@ -4,6 +4,7 @@ import test from "node:test";
 import {
   createAppointment,
   createListing,
+  listAdminAppointments,
   listPublishedListings,
   moderateListing,
   signInAdmin,
@@ -112,6 +113,23 @@ test("moderateListing utilise le jeton administrateur", async () => {
   assert.equal(new URL(request.url).searchParams.get("id"), "eq.1");
   assert.deepEqual(JSON.parse(request.options.body), { status: "published" });
   assert.equal(request.options.headers.Prefer, "return=minimal");
+});
+
+test("listAdminAppointments inclut les commissions", async () => {
+  configure();
+  let request;
+  globalThis.fetch = async (url, options) => {
+    request = { url, options };
+    return jsonResponse([]);
+  };
+
+  await listAdminAppointments("admin-token");
+
+  const url = new URL(request.url);
+  assert.match(url.searchParams.get("select"), /commission_rate/u);
+  assert.match(url.searchParams.get("select"), /commission_amount/u);
+  assert.match(url.searchParams.get("select"), /commission_status/u);
+  assert.equal(request.options.headers.Authorization, "Bearer admin-token");
 });
 
 test("les erreurs Supabase sont remontées", async () => {

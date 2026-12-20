@@ -28,6 +28,15 @@ Les images sont stockées en base64 dans Postgres, avec une limite de 1 Mo par i
 
 Le formulaire **Vendre** permet d’ajouter une image optionnelle. Les photos apparaissent dans **Annonces** après publication et dans l’administration.
 
+## Suivi des commissions
+
+Les rendez-vous disposent de champs `commission_rate`, `commission_amount` et `commission_status`.
+
+- Pour un nouveau projet, `supabase/schema.sql` les inclut.
+- Pour un projet existant, exécutez `supabase/commissions_migration.sql` dans l’éditeur SQL de Supabase.
+
+Dans **Administration → Rendez-vous et contacts**, l’admin peut saisir le taux et le montant, puis marquer la commission comme facturée ou payée. Cette étape ne collecte aucun paiement ; l’encaissement Mobile Money nécessitera une intégration providers ultérieure.
+
 ## Pages légales
 
 Les pages `terms.html`, `privacy.html` et `tax.html` sont des modèles à personnaliser et à faire valider au Bénin. Elles sont liées dans le pied de page du site.
