@@ -56,21 +56,19 @@ export const listPublishedListings = async (filters = {}) => {
 };
 
 export const createListing = async (data) => {
-  const rows = await supabaseRequest("listings", {
+  await supabaseRequest("listings", {
     method: "POST",
     body: { ...data, status: "pending" },
-    prefer: "return=representation",
+    prefer: "return=minimal",
   });
-  return rows[0];
 };
 
 export const createAppointment = async (data) => {
-  const rows = await supabaseRequest("appointments", {
+  await supabaseRequest("appointments", {
     method: "POST",
     body: { ...data, status: "pending", billing_status: "pending" },
-    prefer: "return=representation",
+    prefer: "return=minimal",
   });
-  return rows[0];
 };
 
 export const signInAdmin = async (email, password) => {
@@ -103,21 +101,19 @@ export const listAdminAppointments = async (token) =>
   );
 
 export const moderateListing = async (token, id, status) => {
-  const rows = await supabaseRequest(`listings?id=eq.${id}`, {
+  await supabaseRequest(`listings?id=eq.${id}`, {
     method: "PATCH",
     token,
     body: { status },
-    prefer: "return=representation",
+    prefer: "return=minimal",
   });
-  return rows[0];
 };
 
 export const updateAppointment = async (token, id, body) => {
-  const rows = await supabaseRequest(`appointments?id=eq.${id}`, {
+  await supabaseRequest(`appointments?id=eq.${id}`, {
     method: "PATCH",
     token,
     body,
-    prefer: "return=representation",
+    prefer: "return=minimal",
   });
-  return rows[0];
 };

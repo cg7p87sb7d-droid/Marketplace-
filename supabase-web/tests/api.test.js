@@ -42,15 +42,15 @@ test("createListing envoie une annonce pending", async () => {
   let request;
   globalThis.fetch = async (url, options) => {
     request = { url, options };
-    return jsonResponse([{ id: 1, status: "pending" }], 201);
+    return new Response(null, { status: 201 });
   };
 
   const result = await createListing({ brand: "Yamaha" });
 
-  assert.equal(result.id, 1);
+  assert.equal(result, undefined);
   assert.equal(new URL(request.url).pathname, "/rest/v1/listings");
   assert.deepEqual(JSON.parse(request.options.body), { brand: "Yamaha", status: "pending" });
-  assert.equal(request.options.headers.Prefer, "return=representation");
+  assert.equal(request.options.headers.Prefer, "return=minimal");
 });
 
 test("createAppointment envoie les statuts initiaux", async () => {
@@ -58,7 +58,7 @@ test("createAppointment envoie les statuts initiaux", async () => {
   let request;
   globalThis.fetch = async (url, options) => {
     request = { url, options };
-    return jsonResponse([{ id: 2 }], 201);
+    return new Response(null, { status: 201 });
   };
 
   await createAppointment({ listing_id: 1, buyer_name: "Paul" });
@@ -69,6 +69,7 @@ test("createAppointment envoie les statuts initiaux", async () => {
     status: "pending",
     billing_status: "pending",
   });
+  assert.equal(request.options.headers.Prefer, "return=minimal");
 });
 
 test("signInAdmin utilise le endpoint Auth Supabase", async () => {
@@ -91,7 +92,7 @@ test("moderateListing utilise le jeton administrateur", async () => {
   let request;
   globalThis.fetch = async (url, options) => {
     request = { url, options };
-    return jsonResponse([{ id: 1, status: "published" }]);
+    return new Response(null, { status: 200 });
   };
 
   await moderateListing("admin-token", 1, "published");
@@ -100,6 +101,7 @@ test("moderateListing utilise le jeton administrateur", async () => {
   assert.equal(request.options.headers.Authorization, "Bearer admin-token");
   assert.equal(new URL(request.url).searchParams.get("id"), "eq.1");
   assert.deepEqual(JSON.parse(request.options.body), { status: "published" });
+  assert.equal(request.options.headers.Prefer, "return=minimal");
 });
 
 test("les erreurs Supabase sont remontées", async () => {
