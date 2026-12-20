@@ -1,10 +1,12 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
-const url = process.env.SUPABASE_URL;
-const key = process.env.SUPABASE_ANON_KEY;
+const url = process.env.SUPABASE_URL || "";
+const key = process.env.SUPABASE_ANON_KEY || "";
 
 if (!url || !key) {
-  throw new Error("SUPABASE_URL et SUPABASE_ANON_KEY sont requis.");
+  console.warn(
+    "SUPABASE_URL et/ou SUPABASE_ANON_KEY absents : le site est généré en mode démo (données d'exemple).",
+  );
 }
 
 const templateUrl = new URL("../config.template.js", import.meta.url);

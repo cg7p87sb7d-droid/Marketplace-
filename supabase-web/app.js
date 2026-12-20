@@ -1,6 +1,7 @@
 import {
   createAppointment,
   createListing,
+  isSupabaseConfigured,
   listAdminAppointments,
   listAdminListings,
   listPublishedListings,
@@ -181,6 +182,11 @@ const renderAdmin = () => {
   `;
 };
 
+const renderDemoBanner = () =>
+  isSupabaseConfigured()
+    ? ""
+    : `<p class="message demo">Mode démo : Supabase n'est pas encore configuré. Les annonces affichées sont des exemples et les formulaires ne sont pas enregistrés.</p>`;
+
 const render = () => {
   const content = state.view === "sell" ? renderSell() : state.view === "admin" ? renderAdmin() : renderListings();
   app.innerHTML = `
@@ -196,6 +202,7 @@ const render = () => {
           <button type="button" class="secondary" data-view="admin">Administration</button>
         </nav>
       </header>
+      ${renderDemoBanner()}
       ${content}
     </main>
   `;
@@ -252,7 +259,7 @@ const onSubmit = async (event) => {
         seller_name: data.get("sellerName"),
         seller_contact: data.get("sellerContact"),
       });
-      notify("Annonce envoyée pour modération.");
+      notify(isSupabaseConfigured() ? "Annonce envoyée pour modération." : "Mode démo : annonce non enregistrée.");
       form.reset();
     }
     if (type === "appointment") {
@@ -264,7 +271,7 @@ const onSubmit = async (event) => {
         preferred_time: data.get("preferredTime"),
         message: data.get("message"),
       });
-      notify("Votre demande de rendez-vous a été envoyée.");
+      notify(isSupabaseConfigured() ? "Votre demande de rendez-vous a été envoyée." : "Mode démo : demande non enregistrée.");
       state.selectedListingId = null;
       render();
     }
