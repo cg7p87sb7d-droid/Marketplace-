@@ -1,18 +1,18 @@
 :root {
   font-family: system-ui, sans-serif;
-  --color-primary: #0f172a;
-  --color-accent: #f59e0b;
-  --color-background: #f6f7fb;
-  --color-text: #172033;
-  --color-muted: #667085;
+  --color-primary: #E64A19;
+  --color-accent: #FF5A1F;
+  --color-background: #FFFBF5;
+  --color-text: #2D1B0E;
+  --color-muted: #8B6F52;
   --color-surface: #ffffff;
-  --color-border: #cbd2e1;
-  --color-card-border: #e2e7f0;
-  --color-success: #067647;
-  --color-error: #b42318;
-  --color-message: #eef2ff;
-  --color-error-bg: #fef3f2;
-  --color-success-bg: #ecfdf3;
+  --color-border: #F5E6D8;
+  --color-card-border: #F5E6D8;
+  --color-success: #2E9E6B;
+  --color-error: #E53935;
+  --color-message: #FFF5F0;
+  --color-error-bg: #FEF2F2;
+  --color-success-bg: #F0FDF4;
   color: var(--color-text);
   background: var(--color-background);
 }
@@ -28,7 +28,7 @@ body {
 main {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 32px 24px;
 }
 
 header {
@@ -37,7 +37,7 @@ header {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 24px;
+  margin-bottom: 32px;
 }
 
 nav {
@@ -51,33 +51,44 @@ textarea {
   font: inherit;
 }
 
+h1, h2, h3 {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
 button {
   cursor: pointer;
   border: 0;
-  border-radius: 8px;
-  padding: 10px 14px;
+  border-radius: 16px;
+  padding: 12px 20px;
+  font-weight: 700;
   background: var(--color-primary);
   color: var(--color-surface);
-  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+  box-shadow: 0 4px 16px rgba(255, 90, 31, 0.25);
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
 }
 
 button.secondary {
   background: var(--color-surface);
   color: var(--color-primary);
-  border: 1px solid var(--color-border);
+  border: 2px solid var(--color-border);
+  box-shadow: none;
 }
 
 button.danger {
   background: var(--color-error);
+  box-shadow: none;
 }
 
 button.success {
   background: var(--color-success);
+  box-shadow: none;
 }
 
 button:not(.secondary):not(.danger):not(.success):hover {
   background: var(--color-accent);
-  color: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 6px 24px rgba(255, 90, 31, 0.35);
 }
 
 button.secondary:hover {
@@ -103,6 +114,8 @@ textarea:focus-visible {
 input:focus,
 textarea:focus {
   border-color: var(--color-accent);
+  box-shadow: 0 0 0 4px rgba(255, 90, 31, 0.1);
+  outline: none;
 }
 
 button:disabled {
@@ -112,23 +125,24 @@ button:disabled {
 
 form {
   display: grid;
-  gap: 12px;
+  gap: 16px;
 }
 
 label {
   display: grid;
-  gap: 4px;
+  gap: 6px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 input,
 textarea {
   width: 100%;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  padding: 10px;
+  border: 2px solid var(--color-border);
+  border-radius: 16px;
+  padding: 14px;
   background: var(--color-surface);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
 textarea {
@@ -137,7 +151,7 @@ textarea {
 
 .grid {
   display: grid;
-  gap: 12px;
+  gap: 16px;
 }
 
 @media (min-width: 640px) {
@@ -152,7 +166,7 @@ textarea {
 
 .cards {
   display: grid;
-  gap: 16px;
+  gap: 20px;
 }
 
 @media (min-width: 768px) {
@@ -164,13 +178,15 @@ textarea {
 .card {
   background: var(--color-surface);
   border: 1px solid var(--color-card-border);
-  border-radius: 12px;
-  padding: 16px;
-  transition: box-shadow 180ms ease;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 180ms ease, transform 180ms ease;
 }
 
 .card:hover {
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 12px 32px rgba(255, 90, 31, 0.1);
+  transform: translateY(-2px);
 }
 
 .card h2,
@@ -184,8 +200,8 @@ textarea {
 }
 
 .message {
-  border-radius: 8px;
-  padding: 12px;
+  border-radius: 16px;
+  padding: 16px;
   background: var(--color-message);
 }
 
@@ -202,22 +218,22 @@ textarea {
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
+  gap: 10px;
+  margin-top: 16px;
 }
 
 .listing-image {
   width: 100%;
   max-height: 220px;
   object-fit: cover;
-  border-radius: 8px;
-  margin-bottom: 12px;
+  border-radius: 16px;
+  margin-bottom: 16px;
 }
 
 .site-footer {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 32px 24px;
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
