@@ -1,0 +1,272 @@
+:root {
+  font-family: system-ui, sans-serif;
+  --color-primary: #E64A19;
+  --color-accent: #FF5A1F;
+  --color-background: #FFFBF5;
+  --color-text: #2D1B0E;
+  --color-muted: #8B6F52;
+  --color-surface: #ffffff;
+  --color-border: #F5E6D8;
+  --color-card-border: #F5E6D8;
+  --color-success: #2E9E6B;
+  --color-error: #E53935;
+  --color-message: #FFF5F0;
+  --color-error-bg: #FEF2F2;
+  --color-success-bg: #F0FDF4;
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+h1, h2, h3 {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 16px;
+  padding: 12px 20px;
+  font-weight: 700;
+  background: var(--color-primary);
+  color: var(--color-surface);
+  box-shadow: 0 4px 16px rgba(255, 90, 31, 0.25);
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+button.secondary {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border: 2px solid var(--color-border);
+  box-shadow: none;
+}
+
+button.danger {
+  background: var(--color-error);
+  box-shadow: none;
+}
+
+button.success {
+  background: var(--color-success);
+  box-shadow: none;
+}
+
+button:not(.secondary):not(.danger):not(.success):hover {
+  background: var(--color-accent);
+  color: #fff;
+  box-shadow: 0 6px 24px rgba(255, 90, 31, 0.35);
+}
+
+button.secondary:hover {
+  background: var(--color-background);
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 4px rgba(255, 90, 31, 0.1);
+  outline: none;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+form {
+  display: grid;
+  gap: 16px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 2px solid var(--color-border);
+  border-radius: 16px;
+  padding: 14px;
+  background: var(--color-surface);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+textarea {
+  min-height: 90px;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .grid.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid.four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.cards {
+  display: grid;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-card-border);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+.card:hover {
+  box-shadow: 0 12px 32px rgba(255, 90, 31, 0.1);
+  transform: translateY(-2px);
+}
+
+.card h2,
+.card h3 {
+  margin: 0 0 8px;
+}
+
+.muted {
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.message {
+  border-radius: 16px;
+  padding: 16px;
+  background: var(--color-message);
+}
+
+.error {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+.success {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.listing-image {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-bottom: 16px;
+}
+
+.site-footer {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.site-footer a,
+.legal-page a {
+  color: var(--color-text);
+  transition: color 180ms ease;
+}
+
+.site-footer a:hover,
+.legal-page a:hover {
+  color: var(--color-accent);
+}
+
+.legal-page {
+  max-width: 800px;
+}
+
+.legal-page section {
+  margin-bottom: 20px;
+}
+
+.legal-page h2 {
+  font-size: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
